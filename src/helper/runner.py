@@ -13,13 +13,15 @@ class CommandError(RuntimeError):
     pass
 
 
-def run(cmd: list[str], check: bool = True):
+def run(cmd: list[str], check: bool = True, capture: bool = False):
     """Run a shell command with live output.
 
     Args:
         cmd: The command to run as a list of strings (e.g., ["ls", "-la"]).
         check: If True, raises CommandError on non-zero exit codes (default).
               If False, returns CompletedProcess with any exit code.
+        capture: If True, capture stdout/stderr instead of inheriting the
+                 terminal (default False).
 
     Returns:
         CompletedProcess instance with returncode, stdout, and stderr attributes.
@@ -30,7 +32,7 @@ def run(cmd: list[str], check: bool = True):
     logging.debug("Executing: %s", " ".join(cmd))
 
     try:
-        result = subprocess.run(cmd, check=check, text=True)
+        result = subprocess.run(cmd, check=check, text=True, capture_output=capture)
         return result
     except subprocess.CalledProcessError as e:
         logging.error("Command failed: %s", " ".join(cmd))

@@ -39,7 +39,7 @@ This documentation is organized to help both end-users and developers:
 
 ## 🔄 Version
 
-Current documentation version: **3.2.0** (November 2026)
+Current documentation version: **3.2.1** (December 2026)
 
 For older versions, please check the Git history.
 
